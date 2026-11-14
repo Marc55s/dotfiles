@@ -79,7 +79,7 @@
     description = "Marc";
     extraGroups = [ "networkmanager" "wheel" "docker" "tty" "dialout" "webhid"];
     shell = pkgs.zsh;
-    packages = with pkgs; [ kdePackages.kate thunderbird ];
+    packages = with pkgs; [ kdePackages.kate kdePackages.skanlite thunderbird ];
   };
 
   programs.nix-index-database.comma.enable = true;
