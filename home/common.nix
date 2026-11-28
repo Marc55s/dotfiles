@@ -54,12 +54,10 @@
         ghostscript
         nerd-fonts.jetbrains-mono
         ripgrep
-        openconnect-sso
     ];
 
     home.shellAliases = {
         dps = ''docker ps --format "{{.Names}} -> {{.Ports}}"''; 
-        dhbw-vpn = "openconnect-sso --server vpn.dhbw-heidenheim.de --authgroup Studenten+Externe-MFA";
         cr = "cargo r";
         cb = "cargo b";
         nd = "nix develop";

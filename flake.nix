@@ -5,7 +5,6 @@
     # --- nixpkgs channels -------------------------------------------------
     nixpkgs.url = "nixpkgs/nixos-26.05";
     nixpkgs-unstable.url = "nixpkgs/nixos-unstable";
-    nixpkgs-openconnect-sso.url = "github:nixos/nixpkgs/46397778ef1f73414b03ed553a3368f0e7e33c2f";
 
     # --- system tooling ---------------------------------------------------
     home-manager = {
@@ -61,10 +60,6 @@
       inputs.nixpkgs.follows = "nixpkgs-unstable";
     };
 
-    openconnect-sso = {
-      url = "github:jcszymansk/openconnect-sso";
-      inputs.nixpkgs.follows = "nixpkgs-openconnect-sso";
-    };
   };
 
   outputs =
@@ -78,15 +73,14 @@
       overlay = final: prev: {
         edu-sync-cli = inputs.edu-sync-nix.packages.${system}.default;
         wakafetch = inputs.wakafetch.packages.${system}.default;
-        openconnect-sso = inputs.openconnect-sso.packages.${system}.openconnect-sso;
         spicePkgs = inputs.spicetify-nix.legacyPackages.${system};
 
         # portlist_test.go fails during the build; drop it beforehand.
-        tailscale = prev.tailscale.overrideAttrs (old: {
-          preBuild = (old.preBuild or "") + ''
-            rm -f portlist/portlist_test.go
-          '';
-        });
+        # tailscale = prev.tailscale.overrideAttrs (old: {
+        #   preBuild = (old.preBuild or "") + ''
+        #     rm -f portlist/portlist_test.go
+        #   '';
+        # });
       };
 
       mkPkgs =
