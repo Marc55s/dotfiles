@@ -40,7 +40,7 @@
         zapzap
         pkgs-unstable.obsidian
         pkgs-unstable.claude-code
-        vesktop
+        pkgs-unstable.vesktop
         element-desktop
         vlc
         edu-sync-cli
