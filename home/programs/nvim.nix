@@ -4,7 +4,7 @@
         # LSPs
         texlab
         lua-language-server
-        nil
+        nixd
         pylyzer
         pyright
         tree-sitter-grammars.tree-sitter-latex
