@@ -18,6 +18,8 @@
         immich-cli
         immich-go
         sqlitebrowser
+        gh
+        anydesk
     ];
 
     imports = [
@@ -29,7 +31,7 @@
     home.shellAliases = {
         nrs = "sudo nixos-rebuild switch --flake /home/marc/dotfiles#pc";
         nrt = "sudo nixos-rebuild test --flake /home/marc/dotfiles#pc";
-        aoc = "cd ~/dev/adventofcode/Rust/2025 && nix develop";
+        aoc = "cd ~/dev/adventofcode/Haskell/2026 && nix develop";
     };
 
     home.username = "marc";
