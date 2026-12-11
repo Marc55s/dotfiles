@@ -11,7 +11,6 @@
     ../../modules/nix.nix
     ../../modules/local.nix
     ../../modules/dh-certs.nix
-    ../../modules/davinci.nix
     ../../modules/tailscale.nix
     ../../modules/screen-record.nix
     ../../modules/keyd.nix
