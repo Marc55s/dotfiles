@@ -5,7 +5,7 @@
         enableCompletion = true;
         initContent = ''
             export READER="zathura"
-            export DIRENV_LOG_FORMAT=" "
+            export DIRENV_LOG_FORMAT=""
             export PATH="$HOME/.cargo/bin:$PATH"
             if command -v tmux &> /dev/null && [ -z "$TMUX" ]; then
                 tmux new
