@@ -12,7 +12,6 @@
         # spotify
         prismlauncher
         btop-rocm
-        freecad-wayland
         todoist-electron
         showmethekey
         immich-cli
