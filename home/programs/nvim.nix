@@ -12,8 +12,6 @@
         rust-analyzer
         nodejs_24
         nixfmt
-        arduino-language-server
-        arduino-cli
     ];
 
     programs.neovim = {

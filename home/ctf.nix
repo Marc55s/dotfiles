@@ -1,9 +1,15 @@
-{ config, pkgs, hostName, ... }: {
-  home.packages = with pkgs;
-    [ zap nmap gobuster hashcat ] ++ (if hostName == "laptop" then [
-      aircrack-ng
-      hcxdumptool
-      reaverwps-t6x
-    ] else
-      [ ]);
+{ config, lib, pkgs, hostName, ... }:
+
+{
+  options.ctf.enable = lib.mkEnableOption "ctf tools";
+
+  config = lib.mkIf config.ctf.enable {
+    home.packages = with pkgs;
+      [ zap nmap gobuster hashcat ]
+      ++ lib.optionals (hostName == "laptop") [
+        aircrack-ng
+        hcxdumptool
+        reaverwps-t6x
+      ];
+  };
 }

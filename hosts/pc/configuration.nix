@@ -10,7 +10,6 @@
     ../../modules/wireshark.nix
     ../../modules/nix.nix
     ../../modules/local.nix
-    ../../modules/dh-certs.nix
     ../../modules/tailscale.nix
     ../../modules/screen-record.nix
     ../../modules/keyd.nix
@@ -81,8 +80,11 @@
     packages = with pkgs; [ kdePackages.kate kdePackages.skanlite thunderbird ];
   };
 
+
   programs.nix-index-database.comma.enable = true;
   programs.zsh.enable = true;
+
+  programs.kde-pim.enable = false;
 
   environment.systemPackages = with pkgs; [
     wl-clipboard

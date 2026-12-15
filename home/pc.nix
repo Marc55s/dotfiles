@@ -7,7 +7,6 @@
         easyeffects
         obs-studio
         gcc
-        pinta
         chatterino7
         # spotify
         prismlauncher

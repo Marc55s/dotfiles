@@ -14,9 +14,7 @@
         ./programs/bat.nix
         ./programs/ncspot.nix
         ./programs/fzf.nix
-        ./programs/presenterm.nix
         ./programs/termstat.nix
-        ./programs/yazi.nix
         ./programs/nh.nix
         ./programs/firefox.nix
         inputs.termstat.homeManagerModules.default

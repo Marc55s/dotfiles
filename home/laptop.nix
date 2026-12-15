@@ -10,8 +10,8 @@
         wakafetch
         teamtype
         zotero
-        nomacs
         oculante
+        nomacs
         wl-mirror
     ];
 
@@ -21,6 +21,8 @@
         ./programs/kubernetes.nix
         ./programs/vscode.nix
         ./programs/rofi/rofi.nix
+        ./programs/yazi.nix
+        ./programs/presenterm.nix
         ./services/udiskie.nix
     ];
 
