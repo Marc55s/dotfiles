@@ -2,14 +2,12 @@
 
     home.packages = with pkgs; [
         hyprshot
-        remnote
         btop
         nemo
         thunderbird
         systemctl-tui
         wakafetch
         teamtype
-        zotero
         oculante
         nomacs
         wl-mirror
