@@ -1,4 +1,4 @@
-{ pkgs, config, osConfig,  ... }:
+{ pkgs, config, osConfig, lib,  ... }:
 
 let
   lock-false = {
@@ -14,8 +14,9 @@ in {
     enable = true;
     languagePacks = [ "de" "en-US" ];
     configPath = ".mozilla/firefox";
-    nativeMessagingHosts = [ osConfig.services.webhid.package ];
-
+    nativeMessagingHosts = lib.optionals (osConfig.services ? webhid) [
+      osConfig.services.webhid.package
+    ];
     # ---- 1. POLICIES (Global & Extensions) ----
     policies = {
       DisableTelemetry = true;
