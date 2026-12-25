@@ -4,21 +4,28 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages =
-      [ pkgs.vulkan-loader pkgs.vulkan-tools pkgs.vulkan-validation-layers ];
   };
 
-  swapDevices = [{
-    device = "/var/lib/swapfile";
-    size = 16*1024; # 16 GB
-  }];
-
+  hardware.amdgpu.overdrive.enable = true;
   services.lact.enable = true;
+
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 16 * 1024; # 16 GB
+    }
+  ];
+
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
 
   environment.sessionVariables = {
     # RADV_PERFTEST = "aco,sam";
     # AMD_VULKAN_ICD = "RADV";
-    # AMD_DEBUG = "high_performance,null_fifo"; 
+    # AMD_DEBUG = "high_performance,null_fifo";
     # vblank_mode = "0";
   };
 
@@ -29,6 +36,7 @@
     localNetworkGameTransfers.openFirewall = true;
     gamescopeSession.enable = false;
     extest.enable = true;
+    extraCompatPackages = [ pkgs.proton-ge-bin ];
     extraPackages = with pkgs; [
       gamescope
       mangohud
@@ -47,10 +55,6 @@
 
   programs.gamemode.enable = true;
 
-
-  powerManagement = {
-    enable = true;
-    cpuFreqGovernor = "schedutil";
-  };
+  powerManagement.enable = true;
 
 }

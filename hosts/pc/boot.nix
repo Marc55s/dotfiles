@@ -1,13 +1,10 @@
 { pkgs, config, ... }: {
-  # boot.kernelPackages = pkgs.linuxPackages_6_6;
+  # boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  # Force high performance and prevent "Scatter/Gather" memory bugs on Navi 10
   boot.kernelParams = [
-    "amdgpu.ppfeaturemask=0xffffffff"
-    "amdgpu.runpm=0" # DISABLES Runtime Power Management entirely
-    "amdgpu.dcfeaturemask=0x2" # Forces the display core to prioritize refresh rate over power
-    "amdgpu.dcdebugmask=0x10" # Disables PSR (Stops the FPS decay)
-    "amp_pstate=active"
+    "amdgpu.runpm=0"
+    "amdgpu.gpu_recovery=1"
+    "amd_pstate=active"
   ];
 
   boot.loader = {

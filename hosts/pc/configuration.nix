@@ -86,6 +86,8 @@
 
   programs.kde-pim.enable = false;
 
+  # fix the kwin lag race condition
+  environment.sessionVariables.KWIN_FORCE_SW_CURSOR = "1";
   environment.systemPackages = with pkgs; [
     wl-clipboard
     gamescope
